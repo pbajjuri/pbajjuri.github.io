@@ -1,0 +1,17 @@
+/*
+ * Homepage "background" layout (themes/blowfish/layouts/partials/home/background.html):
+ * the theme dims the image with a 60% full-image tint plus a bottom fade.
+ * Scoped with :not(#hero-background) so article/list hero images (which reuse
+ * id="background-image") are unaffected.
+ */
+:not(#hero-background) > #background-image {
+  filter: brightness(1.12) contrast(1.1) saturate(1.2);
+}
+/* full-image tint: 60% → 20% */
+:not(#hero-background) > #background-image + div + div {
+  opacity: 0.2;
+}
+/* bottom fade: keep the theme's colors, but only fade the bottom 45% */
+:not(#hero-background) > #background-image + div {
+  --tw-gradient-to-position: 45%;
+}
