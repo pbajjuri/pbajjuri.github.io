@@ -1,0 +1,5 @@
+{{- /* Theme partial, plus an optional readingTime (minutes) in a post's front matter, e.g. to leave out optional sections */ -}}
+<span title="{{ i18n "article.reading_time_title" }}">
+  {{- i18n "article.reading_time" (int (.Params.readingTime | default .ReadingTime)) | markdownify | emojify -}}
+</span>
+{{- /* Trim EOF */ -}}

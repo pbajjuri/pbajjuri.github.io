@@ -4,7 +4,7 @@ Personal site and learning journal, built with [Hugo](https://gohugo.io) and the
 
 **Requires Hugo extended 0.167.0–0.170.1** (Blowfish v3.11.0's supported range). Newer Hugo versions build with a compatibility warning; CI pins a supported version.
 
-## Weekly workflow
+## Writing workflow
 
 ```bash
 hugo new metalmind/<topic-slug>.md   # creates a draft from archetypes/metalmind.md

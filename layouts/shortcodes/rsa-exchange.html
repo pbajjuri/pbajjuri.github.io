@@ -1,0 +1,14 @@
+{{- /* Who knows what in the RSA example. Source order is the phone order; custom.css lays it out in columns. */ -}}
+<figure class="diagram exchange not-prose" aria-label="Who knows which numbers in the RSA example">
+<div class="x-card x-private x-setup"><b>Bob · private</b><span>primes <i>2</i> and <i>11</i></span><span>lap (2−1) × (11−1) = <i>10</i></span><span>private power, d = <i>7</i></span><small>3 × 7 = 21 = 2 laps + 1</small></div>
+<div class="x-arrow x-a1" aria-hidden="true">→</div>
+<div class="x-card x-public x-key"><b>Public key</b><span>clock size <i>22</i></span><span>public power, e = <i>3</i></span></div>
+<div class="x-arrow x-a2" aria-hidden="true">→</div>
+<div class="x-card x-private x-alice"><b>Alice · private</b><span>message <i>13</i></span><span>lock: 13<sup>3</sup> mod 22 = 19</span></div>
+<div class="x-arrow x-a3" aria-hidden="true">→</div>
+<div class="x-card x-public x-locked"><b>Public</b><span>locked message <i>19</i></span></div>
+<div class="x-arrow x-a4" aria-hidden="true">→</div>
+<div class="x-card x-private x-unlock"><b>Bob · private</b><span>unlock: 19<sup>7</sup> mod 22 = 13</span><span>message <i>13</i></span></div>
+<div class="x-arrow x-a5" aria-hidden="true">→</div>
+<div class="x-card x-eve"><b>Eve · listening in</b><span>sees only <i>22</i>, <i>3</i> and <i>19</i></span></div>
+</figure>

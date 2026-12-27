@@ -1,0 +1,18 @@
+{{/*
+  Site backdrop: night image in dark mode, dawn image in light mode. Both come from tools/mistnight.py
+  and are styled in assets/css/custom.css. The homepage already shows the night image through the theme,
+  so it only needs the dawn one; other pages get slightly blurred copies of both.
+*/}}
+{{ $night := resources.Get "img/backgrounds/mistnight.jpg" }}
+{{ $dawn := resources.Get "img/backgrounds/mistdawn.jpg" }}
+{{ if .IsHome }}
+  <style>:root { --home-dawn: url("{{ $dawn.RelPermalink | safeURL }}"); }</style>
+{{ else }}
+  {{ $blur := images.GaussianBlur 5 }}
+  {{ $night = ($night.Resize "1600x webp q75").Filter $blur }}
+  {{ $dawn = ($dawn.Resize "1600x webp q75").Filter $blur }}
+  <style>
+    :root { --page-backdrop: url("{{ $dawn.RelPermalink | safeURL }}"); }
+    :root.dark { --page-backdrop: url("{{ $night.RelPermalink | safeURL }}"); }
+  </style>
+{{ end }}

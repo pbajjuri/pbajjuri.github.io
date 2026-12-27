@@ -1,0 +1,4 @@
+{{- /* Inline an SVG from assets/ so it can follow light/dark mode. Usage: diagram src="img/x.svg" alt="..." */ -}}
+{{- $svg := resources.Get (.Get "src") -}}
+{{- if not $svg }}{{ errorf "diagram: %q not found (%s)" (.Get "src") .Position }}{{ end -}}
+<div class="diagram not-prose" role="img" aria-label="{{ .Get "alt" }}">{{ $svg.Content | safeHTML }}</div>

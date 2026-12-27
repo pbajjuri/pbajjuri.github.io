@@ -8,13 +8,13 @@ title = "Pranavi Bajjuri"
   isoCode = "en"
   rtl = false
   dateFormat = "Jan 2, 2006"
-  description = "Pranavi Bajjuri's learning journal: weekly notes on ML, LLMs and systems."
+  description = "Pranavi Bajjuri's learning journal: notes on ML, LLMs and systems."
 
 [params.author]
   name = "Pranavi Bajjuri"
   # image = "img/avatar.jpg"   # TODO: add a photo later
   headline = "ML systems enthusiast"
-  bio = "Building Neuron Observer. Writing short notes on what I learn each week."
+  bio = "Building Neuron Observer. Writing short notes on what I learn."
   links = [
     { github = "https://github.com/pbajjuri" },
     { linkedin = "https://www.linkedin.com/in/pranavi-bajjuri/" },

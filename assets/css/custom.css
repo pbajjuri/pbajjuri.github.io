@@ -7,6 +7,11 @@
 :not(#hero-background) > #background-image {
   filter: brightness(1.12) contrast(1.1) saturate(1.2);
 }
+/* light mode: show the dawn image instead of the night one */
+:root:not(.dark) :not(#hero-background) > #background-image {
+  content: var(--home-dawn);
+  filter: none;
+}
 /* full-image tint: 60% → 20% */
 :not(#hero-background) > #background-image + div + div {
   opacity: 0.2;
@@ -14,4 +19,221 @@
 /* bottom fade: keep the theme's colors, but only fade the bottom 45% */
 :not(#hero-background) > #background-image + div {
   --tw-gradient-to-position: 45%;
+}
+
+/*
+ * Colour accents, using the palette in schemes/mistnight.css.
+ * Dark shades are for light mode, light shades for dark mode.
+ */
+:root {
+  --accent-warm: rgb(var(--color-primary-700));
+  --accent-warm-soft: rgb(var(--color-primary-800));
+  --accent-cool: rgb(var(--color-secondary-700));
+}
+:root.dark {
+  --accent-warm: rgb(var(--color-primary-400));
+  --accent-warm-soft: rgb(var(--color-primary-200));
+  --accent-cool: rgb(var(--color-secondary-300));
+}
+/* Section headings: amber bar on h2, blue text on h3 */
+.article-content h2 {
+  border-inline-start: 4px solid var(--accent-warm);
+  padding-inline-start: 0.75rem;
+}
+.article-content h3 {
+  color: var(--accent-cool);
+}
+/* Tables: blue header row with an amber rule */
+.article-content thead th {
+  color: var(--accent-cool);
+  border-bottom: 2px solid var(--accent-warm);
+}
+/* Homepage tagline (the h2 directly after the name) */
+h1.text-4xl + h2.text-xl {
+  color: rgb(var(--color-primary-700));
+}
+:root.dark h1.text-4xl + h2.text-xl {
+  color: rgb(var(--color-primary-300));
+}
+
+/* Post body: soft amber key terms, blue maths, tinted heading and table bands */
+.article-content h2 {
+  padding-block: 0.35rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, rgba(var(--color-primary-500), 0.18), transparent 75%);
+}
+.article-content :is(p, li) strong {
+  color: var(--accent-warm-soft);
+}
+.article-content .katex {
+  color: var(--accent-cool);
+}
+.article-content thead {
+  background: rgba(var(--color-secondary-500), 0.14);
+}
+.article-content tbody tr:nth-child(even) {
+  background: rgba(var(--color-secondary-500), 0.06);
+}
+.article-content th:first-child,
+.article-content td:first-child {
+  padding-inline-start: 0.6rem;
+}
+.article-content li::marker {
+  color: var(--accent-warm);
+}
+.article-content pre {
+  border-inline-start: 4px solid var(--accent-cool);
+}
+
+/*
+ * Backdrop on every page except the homepage: the homepage scene, blurred, dimmed and fixed in place
+ * while the page scrolls. --page-backdrop is set in layouts/partials/extend-head-uncached.html.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--page-backdrop, none) center / cover no-repeat;
+  opacity: 0.2;
+}
+@media print {
+  body::before {
+    display: none;
+  }
+}
+
+/* Scrolled menu bar: use the page colour (the theme tints it with the main accent, i.e. amber) */
+#menu-blur {
+  background-color: rgba(var(--color-neutral), 0.8);
+}
+:root.dark #menu-blur {
+  background-color: rgba(var(--color-neutral-800), 0.8);
+}
+
+/* AI disclosure under the author details on posts */
+.ai-disclosure {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: rgb(var(--color-neutral-500));
+}
+:root.dark .ai-disclosure {
+  color: rgb(var(--color-neutral-400));
+}
+
+/* Inline diagrams (layouts/shortcodes/diagram.html): frosted grey panel, colours follow light/dark mode */
+.diagram {
+  max-width: 27rem;
+  margin: 1.75rem auto;
+  padding: 0.75rem;
+  border: 1px solid rgba(var(--color-neutral-400), 0.3);
+  border-radius: 0.9rem;
+  background: rgba(var(--color-neutral-400), 0.16);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.diagram .d-text { fill: rgb(var(--color-neutral-900)); }
+.diagram .d-muted { fill: rgb(var(--color-neutral-600)); }
+.diagram .d-on { fill: rgb(var(--color-neutral)); }
+.diagram .d-warm-fill, .diagram .d-warm-text { fill: var(--accent-warm); }
+.diagram .d-cool-fill { fill: var(--accent-cool); }
+.diagram .d-warm-line { stroke: var(--accent-warm); }
+.diagram .d-cool-line { stroke: var(--accent-cool); }
+:root.dark .diagram .d-text { fill: rgb(var(--color-neutral-100)); }
+:root.dark .diagram .d-muted { fill: rgb(var(--color-neutral-300)); }
+:root.dark .diagram .d-on { fill: rgb(var(--color-neutral-900)); }
+
+/* RSA "who knows what" diagram (layouts/shortcodes/rsa-exchange.html): stacked on phones, three columns when wider */
+.diagram.exchange {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 42rem;
+  padding: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.exchange .x-card {
+  --x-accent: var(--accent-warm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--x-accent);
+  border-radius: 0.5rem;
+  background: rgba(var(--color-neutral-400), 0.14);
+}
+.exchange .x-public { --x-accent: var(--accent-cool); }
+.exchange .x-card b, .exchange .x-card i { color: var(--x-accent); font-weight: 700; }
+.exchange .x-card i { font-style: normal; font-size: 1.1em; }
+.exchange small { opacity: 0.8; }
+.exchange .x-arrow { text-align: center; line-height: 1; transform: rotate(90deg); }
+.exchange .x-eve { --x-accent: currentColor; border: 1px dashed rgba(var(--color-neutral-400), 0.7); }
+.exchange .x-eve i { color: var(--accent-cool); }
+.exchange .x-a5 { display: none; } /* stacked, it would wrongly point from Bob to Eve */
+@media (min-width: 640px) {
+  .diagram.exchange { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; }
+  .exchange .x-arrow { align-self: center; transform: none; }
+  .exchange .x-a1, .exchange .x-a2 { transform: rotate(180deg); }
+  .exchange .x-alice { grid-area: 1 / 1 / 3 / 2; }
+  .exchange .x-a2 { grid-area: 1 / 2; }
+  .exchange .x-key { grid-area: 1 / 3; }
+  .exchange .x-a1 { grid-area: 1 / 4; }
+  .exchange .x-setup { grid-area: 1 / 5; }
+  .exchange .x-a3 { grid-area: 2 / 2; }
+  .exchange .x-locked { grid-area: 2 / 3; }
+  .exchange .x-a4 { grid-area: 2 / 4; }
+  .exchange .x-unlock { grid-area: 2 / 5; }
+  .exchange .x-a5 { display: block; grid-area: 3 / 3; transform: rotate(90deg); }
+  .exchange .x-eve { grid-area: 4 / 3; }
+}
+
+/* Diffie-Hellman version (layouts/shortcodes/dh-exchange.html) */
+.exchange .dh-to-bob, .exchange .dh-swap-a, .exchange .dh-swap-b { display: none; }
+@media (min-width: 640px) {
+  .exchange .dh-down { display: none; }
+  .exchange .dh-to-bob, .exchange .dh-swap-a, .exchange .dh-swap-b { display: block; }
+  .exchange .dh-alice1 { grid-area: 1 / 1; }
+  .exchange .dh-to-alice { grid-area: 1 / 2; transform: rotate(180deg); }
+  .exchange .dh-agreed { grid-area: 1 / 3; }
+  .exchange .dh-to-bob { grid-area: 1 / 4; }
+  .exchange .dh-bob1 { grid-area: 1 / 5; }
+  .exchange .dh-alice2 { grid-area: 2 / 1; }
+  .exchange .dh-swap-a { grid-area: 2 / 2; }
+  .exchange .dh-swap { grid-area: 2 / 3; }
+  .exchange .dh-swap-b { grid-area: 2 / 4; }
+  .exchange .dh-bob2 { grid-area: 2 / 5; }
+}
+
+/* Wider text column on posts and pages (theme default: 65ch, about 41rem) */
+#single_header,
+.article-content,
+article > footer {
+  max-width: 48rem;
+}
+/* Contents list: bold sections, lighter sub-sections; small and narrow beside the text */
+.toc nav > ul > li > a {
+  font-weight: 600;
+}
+.toc ul ul a {
+  font-weight: 400;
+  opacity: 0.8;
+}
+@media (min-width: 1024px) {
+  .toc {
+    width: 12.5rem;
+    font-size: 0.8rem;
+  }
+  #TOCView > div {
+    min-width: 0;
+  }
+  .toc ul ul {
+    font-size: 0.75rem;
+  }
 }

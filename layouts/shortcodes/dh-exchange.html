@@ -1,0 +1,17 @@
+{{- /* Who knows what in the Diffie-Hellman example. Source order is the phone order; custom.css lays it out in columns. */ -}}
+<figure class="diagram exchange not-prose" aria-label="Who knows which numbers in the Diffie-Hellman example">
+<div class="x-card x-public dh-agreed"><b>Agreed in public</b><span>starting number <i>3</i></span><span>modulus <i>17</i></span></div>
+<div class="x-arrow dh-to-alice" aria-hidden="true">→</div>
+<div class="x-card x-private dh-alice1"><b>Alice · private</b><span>private number <i>15</i></span><span>3<sup>15</sup> mod 17 = 6</span></div>
+<div class="x-arrow dh-to-bob" aria-hidden="true">→</div>
+<div class="x-card x-private dh-bob1"><b>Bob · private</b><span>private number <i>13</i></span><span>3<sup>13</sup> mod 17 = 12</span></div>
+<div class="x-arrow dh-down" aria-hidden="true">→</div>
+<div class="x-card x-public dh-swap"><b>Swapped in public</b><span>Alice sends <i>6</i></span><span>Bob sends <i>12</i></span></div>
+<div class="x-arrow dh-down" aria-hidden="true">→</div>
+<div class="x-arrow dh-swap-a" aria-hidden="true">⇄</div>
+<div class="x-card x-private dh-alice2"><b>Alice · private</b><span>12<sup>15</sup> mod 17 = 10</span><span>shared secret <i>10</i></span></div>
+<div class="x-arrow dh-swap-b" aria-hidden="true">⇄</div>
+<div class="x-card x-private dh-bob2"><b>Bob · private</b><span>6<sup>13</sup> mod 17 = 10</span><span>shared secret <i>10</i></span></div>
+<div class="x-arrow x-a5" aria-hidden="true">→</div>
+<div class="x-card x-eve"><b>Eve · listening in</b><span>sees only <i>3</i>, <i>17</i>, <i>6</i>, <i>12</i></span></div>
+</figure>
